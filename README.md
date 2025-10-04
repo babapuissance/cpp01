@@ -1,7 +1,7 @@
 # 📚 CPP Module 01 | 42 School
 
-**Allocation mémoire, pointeurs, références et gestion avancée en C++98**  
-Un module de 6 exercices pour maîtriser la mémoire dynamique et les références en C++
+**Memory allocation, pointers, references and advanced management in C++98**  
+A 6-exercise module to master dynamic memory and references in C++
 
 ![C++](https://img.shields.io/badge/C++-98-blue?logo=cplusplus)
 ![42 School](https://img.shields.io/badge/42-School-000000?logo=42)
@@ -11,62 +11,62 @@ Un module de 6 exercices pour maîtriser la mémoire dynamique et les référenc
 
 ---
 
-## 🎯 Objectif du Module
+## 🎯 Module Objective
 
-Maîtriser l'allocation mémoire dynamique, les pointeurs, les références et les pointeurs vers fonctions membres en C++98
+Master dynamic memory allocation, pointers, references and pointers to member functions in C++98
 
-[🚀 Démarrage rapide](#-installation--usage) • [📖 Exercices](#-table-des-matières) • [🎓 Concepts](#-concepts-clés)
+[🚀 Quick Start](#-installation--usage) • [📖 Exercises](#-table-of-contents) • [🎓 Key Concepts](#-key-concepts)
 
 ---
 
-## 📊 Aperçu du projet
+## 📊 Project Overview
 
-| Métrique | Valeur |
-|----------|--------|
-| 📁 Exercices | 6 (Ex00 à Ex05) |
-| 📝 Fichiers source | 20+ fichiers C++ |
+| Metric | Value |
+|--------|-------|
+| 📁 Exercises | 6 (Ex00 to Ex05) |
+| 📝 Source Files | 20+ C++ files |
 | 🏗️ Classes | 6 (Zombie, Weapon, HumanA/B, Harl) |
-| ⚡ Lignes de code | ~600 LOC |
-| 🎯 Conformité | 100% C++98 |
+| ⚡ Lines of Code | ~600 LOC |
+| 🎯 Compliance | 100% C++98 |
 
 ---
 
-## 📂 Table des matières
+## 📂 Table of Contents
 
-| Exercice | Description | Concepts clés | Difficulté |
-|----------|-------------|---------------|------------|
-| **Ex00** — BraiiiiiiinnnzzzZ | Allocation stack vs heap | `new`, `delete`, destructeurs | ⭐ |
-| **Ex01** — Moar brainz! | Allocation de tableaux | `new[]`, `delete[]` | ⭐ |
-| **Ex02** — HI THIS IS BRAIN | Pointeurs et références | `*`, `&`, adresses mémoire | ⭐⭐ |
-| **Ex03** — Unnecessary violence | Références vs pointeurs | Classes, `&` vs `*` | ⭐⭐ |
-| **Ex04** — Sed is for losers | Manipulation de fichiers | `ifstream`, `ofstream`, `find()` | ⭐⭐⭐ |
-| **Ex05** — Harl | Pointeurs vers fonctions membres | `void (Class::*func)()` | ⭐⭐⭐ |
+| Exercise | Description | Key Concepts | Difficulty |
+|----------|-------------|--------------|------------|
+| **Ex00** — BraiiiiiiinnnzzzZ | Stack vs heap allocation | `new`, `delete`, destructors | ⭐ |
+| **Ex01** — Moar brainz! | Array allocation | `new[]`, `delete[]` | ⭐ |
+| **Ex02** — HI THIS IS BRAIN | Pointers and references | `*`, `&`, memory addresses | ⭐⭐ |
+| **Ex03** — Unnecessary violence | References vs pointers | Classes, `&` vs `*` | ⭐⭐ |
+| **Ex04** — Sed is for losers | File manipulation | `ifstream`, `ofstream`, `find()` | ⭐⭐⭐ |
+| **Ex05** — Harl | Pointers to member functions | `void (Class::*func)()` | ⭐⭐⭐ |
 
 ---
 
 ## 🚀 Installation & Usage
 
-### 📋 Prérequis
+### 📋 Prerequisites
 
-- **Compilateur C++98** : `g++` ou `clang++`
-- **Make** : Système de build
-- **Terminal** : Interface en ligne de commande
+- **C++98 Compiler** : `g++` or `clang++`
+- **Make** : Build system
+- **Terminal** : Command line interface
 
-### ⚡ Compilation rapide
+### ⚡ Quick Compilation
 
 ```bash
-# Clone le repository
+# Clone the repository
 git clone https://github.com/nassimfx/CPP-Module-01.git
 cd CPP-Module-01
 
-# Compile tous les exercices
+# Compile all exercises
 for dir in ex0{0..5}; do
-    echo "🔨 Compilation de $dir..."
+    echo "🔨 Compiling $dir..."
     (cd $dir && make)
 done
 ```
 
-### 🎮 Test rapide
+### 🎮 Quick Test
 
 ```bash
 # Test Ex00 - Zombies
@@ -92,21 +92,21 @@ cd ex05 && ./harl
 
 ## 🧟 Ex00 — BraiiiiiiinnnzzzZ
 
-**🎯 Objectif** : Comprendre l'allocation mémoire sur le **stack** vs le **heap**
+**🎯 Objective** : Understand memory allocation on **stack** vs **heap**
 
 ### 💡 Concept
 
-Choisir entre allocation **automatique** (stack) et **dynamique** (heap) selon le cycle de vie nécessaire.
+Choose between **automatic** (stack) and **dynamic** (heap) allocation based on required lifecycle.
 
 ```cpp
-// HEAP : survit hors du scope
+// HEAP: survives outside scope
 Zombie* newZombie(std::string name) {
-    return new Zombie(name);  // ⚠️ Nécessite delete
+    return new Zombie(name);  // ⚠️ Requires delete
 }
 
-// STACK : détruit automatiquement
+// STACK: automatically destroyed
 void randomChump(std::string name) {
-    Zombie zombie(name);      // ✅ Destruction auto
+    Zombie zombie(name);      // ✅ Auto destruction
     zombie.announce();
 }
 ```
@@ -125,33 +125,33 @@ make
 # Zombie StackZombie destroyed
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ Allocation dynamique avec `new`  
-✅ Libération mémoire avec `delete`  
-✅ Destructeurs pour cleanup automatique  
-✅ Stack vs Heap : quand utiliser quoi ?
+✅ Dynamic allocation with `new`  
+✅ Memory release with `delete`  
+✅ Destructors for automatic cleanup  
+✅ Stack vs Heap: when to use what?
 
 ---
 
 ## 🧟‍♂️ Ex01 — Moar brainz!
 
-**🎯 Objectif** : Allouer un **tableau d'objets** dynamiquement
+**🎯 Objective** : Dynamically allocate an **array of objects**
 
 ### 💡 Concept
 
-Créer plusieurs objets en **une seule allocation** avec `new[]`.
+Create multiple objects in **a single allocation** with `new[]`.
 
 ```cpp
 Zombie* zombieHorde(int N, std::string name) {
-    Zombie* horde = new Zombie[N];  // Allocation tableau
+    Zombie* horde = new Zombie[N];  // Array allocation
     for (int i = 0; i < N; i++)
         horde[i].setName(name);
     return horde;
 }
 
-// Dans main:
-delete[] horde;  // ⚠️ delete[] pour tableaux !
+// In main:
+delete[] horde;  // ⚠️ delete[] for arrays!
 ```
 
 ### 🚀 Usage
@@ -168,29 +168,29 @@ make
 # Zombie Boomer destroyed (×5)
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ Allocation de tableaux avec `new[]`  
-✅ Libération avec `delete[]` (important !)  
-✅ Constructeur par défaut nécessaire  
-✅ Initialisation post-allocation
+✅ Array allocation with `new[]`  
+✅ Release with `delete[]` (important!)  
+✅ Default constructor required  
+✅ Post-allocation initialization
 
 ---
 
 ## 🧠 Ex02 — HI THIS IS BRAIN
 
-**🎯 Objectif** : Démystifier les **références** en C++
+**🎯 Objective** : Demystify **references** in C++
 
 ### 💡 Concept
 
-Les références sont des **alias** : même adresse, syntaxe différente.
+References are **aliases**: same address, different syntax.
 
 ```cpp
 std::string str = "HI THIS IS BRAIN";
-std::string* stringPTR = &str;  // Pointeur
-std::string& stringREF = str;   // Référence
+std::string* stringPTR = &str;  // Pointer
+std::string& stringREF = str;   // Reference
 
-// Les 3 ont la MÊME adresse mémoire !
+// All 3 have the SAME memory address!
 std::cout << &str << std::endl;        // 0x7fff5fbff710
 std::cout << stringPTR << std::endl;   // 0x7fff5fbff710
 std::cout << &stringREF << std::endl;  // 0x7fff5fbff710
@@ -204,35 +204,35 @@ make
 ./brain
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ Pointeurs : `*ptr`, `&variable`  
-✅ Références : `&ref` (alias permanent)  
-✅ Différences syntaxiques  
-✅ Manipulation d'adresses mémoire
+✅ Pointers: `*ptr`, `&variable`  
+✅ References: `&ref` (permanent alias)  
+✅ Syntactic differences  
+✅ Memory address manipulation
 
 ---
 
 ## ⚔️ Ex03 — Unnecessary violence
 
-**🎯 Objectif** : Comprendre **quand utiliser référence vs pointeur**
+**🎯 Objective** : Understand **when to use reference vs pointer**
 
 ### 💡 Concept
 
-| Type | Usage | Exemple |
+| Type | Usage | Example |
 |------|-------|---------|
-| **Référence `&`** | Toujours valide | `HumanA` (toujours armé) |
-| **Pointeur `*`** | Peut être NULL | `HumanB` (parfois armé) |
+| **Reference `&`** | Always valid | `HumanA` (always armed) |
+| **Pointer `*`** | Can be NULL | `HumanB` (sometimes armed) |
 
 ```cpp
 class HumanA {
-    Weapon& _weapon;  // ✅ Toujours initialisé
+    Weapon& _weapon;  // ✅ Always initialized
 public:
     HumanA(std::string name, Weapon& weapon) : _weapon(weapon) {}
 };
 
 class HumanB {
-    Weapon* _weapon;  // ⚠️ Peut être NULL
+    Weapon* _weapon;  // ⚠️ Can be NULL
 public:
     HumanB(std::string name) : _weapon(NULL) {}
     void setWeapon(Weapon& weapon) { _weapon = &weapon; }
@@ -252,26 +252,26 @@ make
 # Jim attacks with their crude spiked club
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ Références obligatoires dans constructeurs  
-✅ Pointeurs pour valeurs optionnelles  
-✅ Design patterns : choix du bon type  
-✅ `const` références pour performance
+✅ Mandatory references in constructors  
+✅ Pointers for optional values  
+✅ Design patterns: choosing the right type  
+✅ `const` references for performance
 
 ---
 
 ## 📝 Ex04 — Sed is for losers
 
-**🎯 Objectif** : Manipuler des **fichiers** et **chercher/remplacer** sans `replace()`
+**🎯 Objective** : Manipulate **files** and **search/replace** without `replace()`
 
 ### 💡 Concept
 
-Créer un `sed` C++ : ouvre un fichier, remplace toutes les occurrences, écrit dans `.replace`.
+Create a C++ `sed`: open a file, replace all occurrences, write to `.replace`.
 
 ```cpp
-std::ifstream in(filename);              // Lecture
-std::ofstream out(filename + ".replace"); // Écriture
+std::ifstream in(filename);              // Read
+std::ofstream out(filename + ".replace"); // Write
 
 std::string content((std::istreambuf_iterator<char>(in)),
                      std::istreambuf_iterator<char>());
@@ -284,31 +284,31 @@ out << replace_all(content, s1, s2);
 ```bash
 cd ex04
 make
-./sed_is_for_losers fichier.txt "Hello" "Bonjour"
+./sed_is_for_losers file.txt "Hello" "Bonjour"
 
-# Crée fichier.txt.replace avec tous les "Hello" → "Bonjour"
+# Creates file.txt.replace with all "Hello" → "Bonjour"
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ `ifstream` / `ofstream` pour fichiers  
-✅ `find()` pour rechercher dans strings  
-✅ Algorithmes de remplacement  
-✅ Gestion d'erreurs robuste
+✅ `ifstream` / `ofstream` for files  
+✅ `find()` to search in strings  
+✅ Replacement algorithms  
+✅ Robust error handling
 
 ---
 
 ## 🗣️ Ex05 — Harl
 
-**🎯 Objectif** : Utiliser des **pointeurs vers fonctions membres**
+**🎯 Objective** : Use **pointers to member functions**
 
 ### 💡 Concept
 
-Éviter les `if/else` en cascade avec un **tableau de pointeurs vers fonctions**.
+Avoid cascading `if/else` with an **array of function pointers**.
 
 ```cpp
 void Harl::complain(std::string level) {
-    // Tableau de pointeurs vers fonctions membres
+    // Array of pointers to member functions
     void (Harl::*funcs[])() = {
         &Harl::debug,
         &Harl::info,
@@ -320,7 +320,7 @@ void Harl::complain(std::string level) {
     
     for (int i = 0; i < 4; i++)
         if (level == levels[i])
-            return (this->*funcs[i])();  // Appel via pointeur
+            return (this->*funcs[i])();  // Call via pointer
 }
 ```
 
@@ -338,27 +338,27 @@ make
 # [ ERROR ] I need to speak to the president!
 ```
 
-### 🧠 Concepts appris
+### 🧠 Concepts Learned
 
-✅ Pointeurs vers fonctions membres  
-✅ Syntaxe : `void (Class::*func)()`  
-✅ Appel : `(this->*func)()`  
-✅ Architecture élégante sans `if/else`
+✅ Pointers to member functions  
+✅ Syntax: `void (Class::*func)()`  
+✅ Call: `(this->*func)()`  
+✅ Elegant architecture without `if/else`
 
 ---
 
-## ⚙️ Stack Technique
+## ⚙️ Technical Stack
 
-| Composant | Version | Description |
+| Component | Version | Description |
 |-----------|---------|-------------|
-| **Langage** | C++98 | Standard ISO/IEC 14882:1998 |
-| **Compilateur** | c++ | Flags: `-Wall -Wextra -Werror -std=c++98` |
-| **Build System** | Make | Règles: `all`, `clean`, `fclean`, `re` |
-| **Architecture** | POO | Classes, encapsulation, références |
+| **Language** | C++98 | ISO/IEC 14882:1998 Standard |
+| **Compiler** | c++ | Flags: `-Wall -Wextra -Werror -std=c++98` |
+| **Build System** | Make | Rules: `all`, `clean`, `fclean`, `re` |
+| **Architecture** | OOP | Classes, encapsulation, references |
 
 ---
 
-## 📁 Organisation des fichiers
+## 📁 File Organization
 
 ```
 CPP-Module-01/
@@ -394,55 +394,54 @@ CPP-Module-01/
 
 ---
 
-## 🎯 Concepts clés
+## 🎯 Key Concepts
 
-### 🧠 Compétences acquises
+### 🧠 Skills Acquired
 
-| Concept | Description | Exercice |
+| Concept | Description | Exercise |
 |---------|-------------|----------|
-| 💾 **new / delete** | Allocation dynamique | Ex00, Ex01 |
-| 📦 **new[] / delete[]** | Tableaux dynamiques | Ex01 |
-| 🔗 **Références** | Alias de variables | Ex02, Ex03 |
-| 👉 **Pointeurs** | Adresses mémoire | Ex02, Ex03 |
-| 📂 **Fichiers** | `ifstream`, `ofstream` | Ex04 |
-| 🎯 **Pointeurs fonctions** | `(Class::*func)()` | Ex05 |
+| 💾 **new / delete** | Dynamic allocation | Ex00, Ex01 |
+| 📦 **new[] / delete[]** | Dynamic arrays | Ex01 |
+| 🔗 **References** | Variable aliases | Ex02, Ex03 |
+| 👉 **Pointers** | Memory addresses | Ex02, Ex03 |
+| 📂 **Files** | `ifstream`, `ofstream` | Ex04 |
+| 🎯 **Function Pointers** | `(Class::*func)()` | Ex05 |
 
-### 🚀 Progression d'apprentissage
+### 🚀 Learning Progression
 
-1. **Ex00-01** : Bases - Allocation mémoire, stack vs heap
-2. **Ex02-03** : Intermédiaire - Références vs pointeurs
-3. **Ex04-05** : Avancé - Fichiers, pointeurs vers fonctions
-
----
-
-## ✅ Standards de qualité respectés
-
-🚫 **Pas de** `using namespace std;`  
-🔒 **Include guards** sur tous les headers  
-📝 **Séparation** déclaration (.hpp) / implémentation (.cpp)  
-⚡ **Gestion mémoire** : pas de fuites (valgrind clean)  
-🧹 **Code propre** : noms explicites, commentaires pertinents  
+1. **Ex00-01** : Basics - Memory allocation, stack vs heap
+2. **Ex02-03** : Intermediate - References vs pointers
+3. **Ex04-05** : Advanced - Files, pointers to functions
 
 ---
 
-## 🎓 Conformité 42
+## ✅ Quality Standards Respected
 
-✅ Norme C++98 strictement respectée  
-✅ Flags de compilation : `-Wall -Wextra -Werror`  
-✅ Structure des fichiers conforme  
-✅ Gestion mémoire sans fuites  
-✅ Makefile avec règles obligatoires  
-
----
-
-## 📖 Ressources utiles
-
-- [C++98 Reference](https://cplusplus.com/reference/) - Documentation officielle
-- [Memory Management](https://www.learncpp.com/cpp-tutorial/dynamic-memory-allocation-with-new-and-delete/) - Allocation dynamique
-- [References vs Pointers](https://www.geeksforgeeks.org/pointers-vs-references-cpp/) - Différences
-- [File Streams](https://cplusplus.com/doc/tutorial/files/) - Manipulation de fichiers
+🚫 **No** `using namespace std;`  
+🔒 **Include guards** on all headers  
+📝 **Separation** declaration (.hpp) / implementation (.cpp)  
+⚡ **Memory management** : no leaks (valgrind clean)  
+🧹 **Clean code** : explicit names, relevant comments  
 
 ---
 
-**Développé avec ❤️ dans le cadre du cursus 42 School - Module 01 C++**
+## 🎓 42 Compliance
 
+✅ C++98 standard strictly followed  
+✅ Compilation flags: `-Wall -Wextra -Werror`  
+✅ Compliant file structure  
+✅ Memory management without leaks  
+✅ Makefile with mandatory rules  
+
+---
+
+## 📖 Useful Resources
+
+- [C++98 Reference](https://cplusplus.com/reference/) - Official documentation
+- [Memory Management](https://www.learncpp.com/cpp-tutorial/dynamic-memory-allocation-with-new-and-delete/) - Dynamic allocation
+- [References vs Pointers](https://www.geeksforgeeks.org/pointers-vs-references-cpp/) - Differences
+- [File Streams](https://cplusplus.com/doc/tutorial/files/) - File manipulation
+
+---
+
+**Developed with ❤️ as part of the 42 School curriculum - C++ Module 01**
